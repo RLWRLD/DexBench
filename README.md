@@ -67,6 +67,7 @@ runs are free.
 | Resource | Contents |
 | :-- | :-- |
 | [Evaluation protocol](docs/Eval_Protocol.md) | Generalization cells, episode caps and scoring |
+| [Reference checkpoints](docs/Getting_Started.md#reference-checkpoints) | [Public weights](https://huggingface.co/collections/RLWRLD/dexbench-open-checkpoints) and serving instructions for GR00T, RLDX 1.1, OpenWAM-alpha, FastWAM and Cosmos3-Nano |
 | [Datasets](https://huggingface.co/datasets/RLWRLD/DexBench-datasets) | Per-task and multitask demonstrations in LeRobot v3.0 format |
 | [Teleoperation](docs/Getting_Started.md#6-teleoperate-with-a-meta-quest-over-openxr) | Meta Quest setup and demonstration recording |
 | [Leaderboard submissions](docs/Leaderboard_Submission.md) | Required results and submission format |

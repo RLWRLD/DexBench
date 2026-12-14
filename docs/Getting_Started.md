@@ -222,14 +222,19 @@ complete success/failure trajectories, videos and release-settings validation.
 
 ### Reference checkpoints
 
-GR00T and RLDX each use one step-60,000 checkpoint across all 15 tasks.
-The candidate snapshots are private. Downloading them requires access to each Hub
-repository. Both server revisions below are public. Both policies ran on the same frozen Retail - Task 2 (`r2`) Train row in v1.
+The [DexBench checkpoint collection](https://huggingface.co/collections/RLWRLD/dexbench-open-checkpoints)
+provides five fine-tuned policies. Each uses one checkpoint across all 15 tasks.
+Use the model key in the first column with `--model`. Open the model page and
+accept its license for automatic access. Run `hf auth login` on the download
+host with the same account.
 
-| Model key | Checkpoint at its evaluated revision | SHA-256 of `MANIFEST.sha256` |
+| Model key | Checkpoint to download | SHA-256 of `MANIFEST.sha256` |
 | --- | --- | --- |
-| `gr00t` | [RLWRLD/DexBench-GA-GR00T-N1.7-multitask](https://huggingface.co/RLWRLD/DexBench-GA-GR00T-N1.7-multitask/tree/35218bb386357f6888cade91de2c9e7bcb450602) | `eae4f60df12c722ea434f3d42af9a53ccd922288bcf06ea1abd9b91330b65757` |
-| `rldx11` | [RLWRLD/DexBench-GA-RLDX-1.1-multitask](https://huggingface.co/RLWRLD/DexBench-GA-RLDX-1.1-multitask/tree/fd1b1d80b4a1308c69da67297a5eb16c1065a524) | `4fb7197006e996542ef126e4d063f436a9c82f1c8c946c2f2ececb90fea274e5` |
+| `gr00t` | [RLWRLD/DexBench-GA-GR00T-N1.7-multitask](https://huggingface.co/RLWRLD/DexBench-GA-GR00T-N1.7-multitask/tree/cd9d208eb82effdd5178359750902b20ff401393) | `eae4f60df12c722ea434f3d42af9a53ccd922288bcf06ea1abd9b91330b65757` |
+| `rldx11` | [RLWRLD/DexBench-RLDX-1.1-multitask](https://huggingface.co/RLWRLD/DexBench-RLDX-1.1-multitask/tree/5b7c041d36314685896859dc938e81068ae907a1) | `4fb7197006e996542ef126e4d063f436a9c82f1c8c946c2f2ececb90fea274e5` |
+| `openwam` | [RLWRLD/DexBench-OpenWAM-alpha-multitask](https://huggingface.co/RLWRLD/DexBench-OpenWAM-alpha-multitask/tree/3e521b63c4eb9aec09fc6194c8613326210c7681) | `43922001987df4cada6260226c00f5f32fe9d97f2466880b52ac459cced524a8` |
+| `fastwam` | [RLWRLD/DexBench-FastWAM-multitask](https://huggingface.co/RLWRLD/DexBench-FastWAM-multitask/tree/cd2065a1b28992451a532da3248491ca794deb36) | `6d2ff0341b9c667cc1a7d9f80b5343f63c1a48bbbc819fdbd9ad64421eed37fe` |
+| `cosmos` | [RLWRLD/DexBench-Cosmos3-Nano-multitask](https://huggingface.co/RLWRLD/DexBench-Cosmos3-Nano-multitask/tree/14dee9e1ef5846a3efeaa17299c06ee4ea299fe2) | `73661480f2acc043dfe3433cb66126355f6fca64112bea09e16fb97c7a81cbaf` |
 
 **Download and verify.** In the model server environment, select a snapshot from the
 table. Use its full commit from the link and its manifest digest. For GR00T:
@@ -237,7 +242,7 @@ table. Use its full commit from the link and its manifest digest. For GR00T:
 ```bash
 MODEL=gr00t
 REPO=RLWRLD/DexBench-GA-GR00T-N1.7-multitask
-REV=35218bb386357f6888cade91de2c9e7bcb450602
+REV=cd9d208eb82effdd5178359750902b20ff401393
 DIGEST=eae4f60df12c722ea434f3d42af9a53ccd922288bcf06ea1abd9b91330b65757
 CKPT="$PWD/checkpoints/$MODEL"
 hf download "$REPO" --revision "$REV" --local-dir "$CKPT"
@@ -245,13 +250,20 @@ hf download "$REPO" --revision "$REV" --local-dir "$CKPT"
 ```
 
 **Serve the selected model.** Install the corresponding server environment from the
-linked source revision and run its command in that checkout. Use the absolute `CKPT`
-path from the download. These commands bind to loopback. The simulator must be able
-to reach that address. For GR00T, set `TOKEN_FILE` to a file
-containing your policy-server token and set `DEXBENCH_POLICY_API_TOKEN` to the same
-value in the simulator.
+linked source revision and run its command in that checkout. Keep `CKPT` set
+to the absolute path of the verified download. These examples bind to loopback.
+The simulator must be able to reach that address.
+
+For GR00T, OpenWAM, FastWAM and Cosmos, set `TOKEN_FILE` to a file containing a
+policy-server token you generate. Set `DEXBENCH_POLICY_API_TOKEN` in the
+simulator to the same token value. Keep the Hugging Face download token separate.
 
 - **GR00T N1.7** uses the left head camera, left wrist and right wrist in that order.
+  Install the [GR00T client](../docker/README.md#optional-gr00t-remote-policy-client)
+  in the simulator container. The server needs the backbone and tokenizer from
+  [Cosmos-Reason2-2B](https://huggingface.co/nvidia/Cosmos-Reason2-2B).
+  Accept NVIDIA's terms separately and run the [access check](https://huggingface.co/RLWRLD/DexBench-GA-GR00T-N1.7-multitask#serve-the-policy)
+  on the server before reserving a simulator GPU.
   Generate the simulator's joint contract with those three cameras as described in
   [the evaluation protocol](Eval_Protocol.md#5-serve-a-policy). [GR00T server source](https://github.com/RLWRLD/DexBench-Isaac-GR00T/tree/0acbcf9027240a622371da057dcbb2e86e233b41)
 
@@ -271,6 +283,45 @@ value in the simulator.
   python -m rldx.eval.run_rldx_server --model-path "$CKPT" --embodiment-tag GENERAL_EMBODIMENT \
       --host 127.0.0.1 --port 5813 --device cuda --runtime-profile eager \
       --denoising-timesteps 0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9
+  ```
+
+- **OpenWAM-alpha** — Install the [OpenWAM server](https://github.com/RLWRLD/DexBench-OpenWAM/tree/5082baa4966ae22511e062ca248f7b11de0326f2).
+  Use the tokenizer and normalization statistics in the checkpoint directory.
+
+  ```bash
+  HF_HUB_OFFLINE=1 python benchmarks/dexbench/server.py \
+      --ckpt-dir "$CKPT" --host 127.0.0.1 --port 5816 \
+      --api-token-file "$TOKEN_FILE" --num-steps 10 --seed 42
+  ```
+
+- **FastWAM Joint** — Install the [FastWAM server](https://github.com/RLWRLD/DexBench-FastWAM/tree/6fcf8f7a58ad17f648c3ca0124ac34c0a94610fd).
+  In the [model card's download block](https://huggingface.co/RLWRLD/DexBench-FastWAM-multitask#download-and-serve),
+  set `DIFFSYNTH_MODEL_BASE_PATH` and use only the two Wan downloads for the VAE,
+  text encoder and tokenizer. Skip the FastWAM checkpoint download there.
+  Use the pinned checkpoint already verified in `CKPT`.
+
+  ```bash
+  DIFFSYNTH_SKIP_DOWNLOAD=true python experiments/dexbench/serve.py \
+      --run-dir "$CKPT" --host 127.0.0.1 --port 5815 \
+      --api-token-file "$TOKEN_FILE" --num-inference-steps 10
+  ```
+
+- **Cosmos3-Nano** — Allow at least 124.3 GB for the checkpoint and runtime
+  files. Install the [Cosmos server](https://github.com/RLWRLD/DexBench-cosmos-framework/tree/8c7ec8a6f84bd9cbc16acfc79eafe0857dec4ada).
+  Follow the [model card](https://huggingface.co/RLWRLD/DexBench-Cosmos3-Nano-multitask#reproduce-the-smoke)
+  from the installation block onward, including its CUDA environment exports.
+  In the same shell, verify the Wan VAE and Qwen tokenizer and run the CPU check.
+  Keep `DEPS` set to that runtime directory and set `RUN_DIR` to a writable
+  directory outside the checkpoint.
+
+  ```bash
+  python -m cosmos_framework.scripts.action_policy_server_dexbench \
+      --checkpoint-path "$CKPT/model" --config-file "$CKPT/config.yaml" \
+      --contract-path "$CKPT/policy_contract.json" --output-dir "$RUN_DIR/output" \
+      --host 127.0.0.1 --port 5811 --api-token-file "$TOKEN_FILE" \
+      --num-steps 10 --shift 5 --sampler unipc --experiment-overrides \
+      "model.config.tokenizer.vae_path=$DEPS/Wan2.2_VAE.pth" \
+      "model.config.vlm_config.tokenizer.pretrained_model_name=$DEPS/qwen-tokenizer"
   ```
 
 **Run one episode.** In the simulator shell, set `MODEL`, `REPO`, `REV` and `DIGEST`

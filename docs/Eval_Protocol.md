@@ -251,7 +251,7 @@ The `note` of each entry in `models.py` gives the training recipe and how the
 server is started. For `rldx11`, use the public [RLDX-1 v1.1.0 commit](https://github.com/RLWRLD/RLDX-1/tree/021f77618318b96eab3a7de2665a2e7813a1dfca) for both the
 server and the simulator client. This release served the GA checkpoint on the frozen Retail - Task 2 Train row. Put that checkout on the simulator's `PYTHONPATH`
 so it can import `rldx.serving.server.PolicyClient`. The `pi05` server uses
-`scripts/serve_policy.py` from the private RLWRLD/openpi repository. See [Reference checkpoints](Getting_Started.md#reference-checkpoints) for the GR00T and RLDX checkpoint revisions, manifest checks and server commands. The server-side settings are fixed
+`scripts/serve_policy.py` from the private RLWRLD/openpi repository. See [Reference checkpoints](Getting_Started.md#reference-checkpoints) for public GR00T, RLDX 1.1, OpenWAM-alpha, FastWAM and Cosmos3-Nano revisions, manifest checks and server commands. The server-side settings are fixed
 per model, the same for every cell:
 
 - `gr00t`: 4 denoising steps; the client area-resizes each image to 320×180.
