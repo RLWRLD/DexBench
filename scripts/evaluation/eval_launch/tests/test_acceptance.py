@@ -16,7 +16,7 @@ import time
 import pytest
 
 from eval_launch import acceptance
-from eval_launch.acceptance import DriverRunning, LaunchState
+from eval_launch.acceptance import LaunchState
 
 
 def _units(n, checkpoint="/a"):
